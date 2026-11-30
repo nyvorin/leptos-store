@@ -12,6 +12,8 @@
 //! # Quick Start
 //!
 //! ```rust
+//! # let _owner = leptos::prelude::Owner::new();
+//! # _owner.set();
 //! # use leptos::prelude::{RwSignal, ReadSignal};
 //! # use leptos_store::store::Store;
 //! # use leptos_store::coordination::StoreCoordinator;
@@ -68,6 +70,8 @@
 //! coordinator, use [`StoreCoordinator::with_event_bus`]:
 //!
 //! ```rust
+//! # let _owner = leptos::prelude::Owner::new();
+//! # _owner.set();
 //! # use leptos::prelude::{RwSignal, ReadSignal};
 //! # use leptos_store::store::Store;
 //! # use leptos_store::middleware::{EventBus, MiddlewareStore};
@@ -285,6 +289,8 @@ impl StoreCoordinator {
     /// # Example
     ///
     /// ```rust
+    /// # let _owner = leptos::prelude::Owner::new();
+    /// # _owner.set();
     /// # use leptos::prelude::{RwSignal, ReadSignal};
     /// # use leptos_store::store::Store;
     /// # use leptos_store::coordination::StoreCoordinator;
@@ -377,6 +383,8 @@ pub enum CoordinationError {
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// # use leptos::prelude::{RwSignal, ReadSignal};
 /// # use leptos_store::store::Store;
 /// # use leptos_store::coordination::StoreDependencyGraph;
@@ -691,6 +699,7 @@ mod tests {
 
     #[test]
     fn test_coordinator_rule_count() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let source = SourceStore::default();
             let target = TargetStore::default();
@@ -708,6 +717,7 @@ mod tests {
 
     #[test]
     fn test_coordinator_event_filtering() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let source = SourceStore::default();
             let source_id = source.id();
@@ -763,6 +773,7 @@ mod tests {
 
     #[test]
     fn test_coordinator_wildcard_filtering() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let source = SourceStore::default();
             let source_id = source.id();
@@ -823,6 +834,7 @@ mod tests {
 
     #[test]
     fn test_coordinator_activate_registers_subscribers() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let source = SourceStore::default();
             let target = TargetStore::default();
@@ -843,6 +855,7 @@ mod tests {
 
     #[test]
     fn test_cache_invalidated_not_matched_by_coordination_subscriber() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let source = SourceStore::default();
             let source_id = source.id();
@@ -879,6 +892,7 @@ mod tests {
 
     #[test]
     fn test_invalidate_on_change_rule_count() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let source = SourceStore::default();
             let mut coord = StoreCoordinator::new();
@@ -893,6 +907,7 @@ mod tests {
 
     #[test]
     fn test_invalidate_on_change_emits_event() {
+        let _owner = crate::test_owner();
         use std::sync::atomic::{AtomicU32, Ordering};
 
         with_owner(|| {
@@ -971,6 +986,7 @@ mod tests {
 
     #[test]
     fn test_dependency_graph_empty() {
+        let _owner = crate::test_owner();
         let graph = StoreDependencyGraph::new();
         assert!(graph.is_empty());
         assert_eq!(graph.len(), 0);
@@ -980,6 +996,7 @@ mod tests {
 
     #[test]
     fn test_dependency_graph_linear() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let a = StoreA::default();
             let b = StoreB::default();
@@ -1006,6 +1023,7 @@ mod tests {
 
     #[test]
     fn test_dependency_graph_cycle_detection() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let a = StoreA::default();
             let b = StoreB::default();
@@ -1027,6 +1045,7 @@ mod tests {
 
     #[test]
     fn test_dependency_graph_dependents_of() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let a = StoreA::default();
             let b = StoreB::default();
@@ -1048,6 +1067,7 @@ mod tests {
 
     #[test]
     fn test_dependency_graph_store_name() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let a = StoreA::default();
             let b = StoreB::default();
@@ -1062,6 +1082,7 @@ mod tests {
 
     #[test]
     fn test_coordinator_with_dependency_graph() {
+        let _owner = crate::test_owner();
         with_owner(|| {
             let a = StoreA::default();
             let b = StoreB::default();

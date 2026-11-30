@@ -7,4 +7,8 @@ secret/
 worker/node_modules/
 .env
 .env.local
-.dev.vars.superpowers/
+.dev.vars
+.superpowers/
+.codegraph/
+.DS_Store
+

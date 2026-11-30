@@ -437,12 +437,12 @@ example-ssr: example-setup example-ssr-build-wasm
 	cd examples/auth-store-example && cargo run --features ssr
 
 ## Build WASM and assets for manual SSR mode
-## Note: Requires wasm-bindgen-cli version to match the wasm-bindgen crate (0.2.100)
+## Note: Requires wasm-bindgen-cli version to match the wasm-bindgen crate (0.2.130)
 example-ssr-build-wasm:
 	@echo "$(CYAN)Building WASM for hydration...$(RESET)"
 	cd examples/auth-store-example && cargo build --lib --features hydrate --target wasm32-unknown-unknown --release
-	@echo "$(CYAN)Running wasm-bindgen (requires v0.2.100)...$(RESET)"
-	@command -v wasm-bindgen >/dev/null 2>&1 || cargo install wasm-bindgen-cli --version 0.2.100
+	@echo "$(CYAN)Running wasm-bindgen (requires v0.2.130)...$(RESET)"
+	@command -v wasm-bindgen >/dev/null 2>&1 || cargo install wasm-bindgen-cli --version 0.2.130
 	@mkdir -p examples/auth-store-example/target/site/pkg
 	wasm-bindgen \
 		--target web \

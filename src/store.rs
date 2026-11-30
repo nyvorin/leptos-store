@@ -320,6 +320,8 @@ where
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// use leptos_store::prelude::*;
 ///
 /// #[derive(Clone, Default)]
@@ -475,6 +477,7 @@ mod tests {
 
     #[test]
     fn test_store_id_creation() {
+        let _owner = crate::test_owner();
         let id1 = StoreId::new::<TestStore>();
         let id2 = StoreId::new::<TestStore>();
         assert_eq!(id1, id2);
@@ -485,6 +488,7 @@ mod tests {
 
     #[test]
     fn test_store_builder() {
+        let _owner = crate::test_owner();
         let state: RwSignal<TestState> = StoreBuilder::new()
             .with_state(TestState {
                 count: 42,
@@ -498,6 +502,7 @@ mod tests {
 
     #[test]
     fn test_store_builder_default() {
+        let _owner = crate::test_owner();
         let state: RwSignal<TestState> = StoreBuilder::new().build();
 
         assert_eq!(state.get().count, 0);
@@ -506,6 +511,7 @@ mod tests {
 
     #[test]
     fn test_getter_closure() {
+        let _owner = crate::test_owner();
         let state = TestState {
             count: 10,
             name: "Alice".to_string(),
@@ -517,6 +523,7 @@ mod tests {
 
     #[test]
     fn test_mutator_closure() {
+        let _owner = crate::test_owner();
         let mut state = TestState::default();
         let mut ctx = MutatorContext::new(&mut state);
 
@@ -530,6 +537,7 @@ mod tests {
 
     #[test]
     fn test_mutator_context() {
+        let _owner = crate::test_owner();
         let mut state = TestState {
             count: 5,
             name: "Bob".to_string(),
@@ -547,6 +555,7 @@ mod tests {
 
     #[test]
     fn test_store_error_display() {
+        let _owner = crate::test_owner();
         let err = StoreError::NotFound("TestStore".to_string());
         assert_eq!(err.to_string(), "Store not found: TestStore");
 

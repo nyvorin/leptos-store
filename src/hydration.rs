@@ -243,11 +243,11 @@ pub fn hydrate_store<S: HydratableStore>() -> Result<S, StoreHydrationError> {
 /// to fall back to default state if no hydration data exists.
 #[cfg(all(feature = "hydrate", target_arch = "wasm32"))]
 pub fn has_hydration_data(store_key: &str) -> bool {
-    if let Some(window) = web_sys::window() {
-        if let Some(document) = window.document() {
-            let script_id = hydration_script_id(store_key);
-            return document.get_element_by_id(&script_id).is_some();
-        }
+    if let Some(window) = web_sys::window()
+        && let Some(document) = window.document()
+    {
+        let script_id = hydration_script_id(store_key);
+        return document.get_element_by_id(&script_id).is_some();
     }
     false
 }
@@ -356,6 +356,7 @@ mod tests {
 
     #[test]
     fn test_hydration_error_display() {
+        let _owner = crate::test_owner();
         let err = StoreHydrationError::Serialization("test error".to_string());
         assert_eq!(err.to_string(), "Serialization error: test error");
 
@@ -377,6 +378,7 @@ mod tests {
 
     #[test]
     fn test_hydration_script_id() {
+        let _owner = crate::test_owner();
         #[cfg(feature = "hydrate")]
         {
             let id = hydration_script_id("my_store");
@@ -386,6 +388,7 @@ mod tests {
 
     #[test]
     fn test_hydration_script_html() {
+        let _owner = crate::test_owner();
         #[cfg(feature = "hydrate")]
         {
             let html = hydration_script_html("counter", r#"{"count":42}"#);
@@ -397,6 +400,7 @@ mod tests {
 
     #[test]
     fn test_hydration_script_html_escapes_script_tags() {
+        let _owner = crate::test_owner();
         #[cfg(feature = "hydrate")]
         {
             let html = hydration_script_html("test", r#"{"value":"</script>"}"#);
@@ -473,6 +477,7 @@ mod tests {
 
         #[test]
         fn test_store_serialization_roundtrip() {
+            let _owner = crate::test_owner();
             // Create a store with specific state
             let original_state = TestState {
                 count: 42,
@@ -504,6 +509,7 @@ mod tests {
 
         #[test]
         fn test_store_default_state_roundtrip() {
+            let _owner = crate::test_owner();
             let store = TestHydratableStore::new();
 
             let serialized = store
@@ -517,11 +523,13 @@ mod tests {
 
         #[test]
         fn test_store_key_is_correct() {
+            let _owner = crate::test_owner();
             assert_eq!(TestHydratableStore::store_key(), "test_store");
         }
 
         #[test]
         fn test_full_hydration_html_generation() {
+            let _owner = crate::test_owner();
             let state = TestState {
                 count: 100,
                 name: "Hydration Test".to_string(),
@@ -546,6 +554,7 @@ mod tests {
 
         #[test]
         fn test_serialize_store_state_helper() {
+            let _owner = crate::test_owner();
             let store = TestHydratableStore::with_state(TestState {
                 count: 999,
                 ..Default::default()
@@ -557,6 +566,7 @@ mod tests {
 
         #[test]
         fn test_hydration_builder_with_fallback() {
+            let _owner = crate::test_owner();
             // Since we can't read from DOM in tests, the builder should use fallback
             let fallback = TestHydratableStore::with_state(TestState {
                 count: 123,
@@ -576,6 +586,7 @@ mod tests {
 
         #[test]
         fn test_deserialization_error_handling() {
+            let _owner = crate::test_owner();
             // Invalid JSON
             let result = TestHydratableStore::from_hydrated_state("not valid json");
             assert!(result.is_err());
@@ -593,6 +604,7 @@ mod tests {
 
         #[test]
         fn test_special_characters_in_state() {
+            let _owner = crate::test_owner();
             let state = TestState {
                 count: 0,
                 name: r#"Test with "quotes" and <tags> and </script>"#.to_string(),
@@ -615,6 +627,7 @@ mod tests {
 
         #[test]
         fn test_empty_state_roundtrip() {
+            let _owner = crate::test_owner();
             let state = TestState {
                 count: 0,
                 name: String::new(),
@@ -631,6 +644,7 @@ mod tests {
 
         #[test]
         fn test_large_state_roundtrip() {
+            let _owner = crate::test_owner();
             // Test with a larger state to ensure no size issues
             let state = TestState {
                 count: i32::MAX,

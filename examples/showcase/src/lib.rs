@@ -5,6 +5,9 @@
 //!
 //! A unified showcase for all leptos-store examples.
 
+// Deeply nested Leptos view types exceed rustc's default query depth at codegen.
+#![recursion_limit = "256"]
+
 pub mod components;
 pub mod demos;
 pub mod showcase_store;

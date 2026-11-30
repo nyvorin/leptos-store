@@ -136,7 +136,7 @@ fn MiddlewareDemo() -> impl IntoView {
 
             // Add a message before we call mutate
             log_messages_clone.update(|msgs| {
-                msgs.push(format!(">>> Calling mutate('demo_add_task')..."));
+                msgs.push(">>> Calling mutate('demo_add_task')...".to_string());
             });
 
             // This will trigger the middleware chain!

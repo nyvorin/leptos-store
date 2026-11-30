@@ -523,12 +523,14 @@ mod tests {
 
     #[test]
     fn test_action_state_default() {
+        let _owner = crate::test_owner();
         let state = ActionState::default();
         assert!(state.is_idle());
     }
 
     #[test]
     fn test_action_state_transitions() {
+        let _owner = crate::test_owner();
         assert!(ActionState::Idle.is_idle());
         assert!(!ActionState::Idle.is_pending());
         assert!(!ActionState::Idle.is_finished());
@@ -546,6 +548,7 @@ mod tests {
 
     #[test]
     fn test_action_error_display() {
+        let _owner = crate::test_owner();
         let err = ActionError::Cancelled;
         assert_eq!(err.to_string(), "Action cancelled");
 
@@ -568,6 +571,7 @@ mod tests {
 
     #[test]
     fn test_reactive_action_creation() {
+        let _owner = crate::test_owner();
         let action: ReactiveAction<String, i32> = ReactiveAction::new();
 
         assert!(action.input().is_none());
@@ -578,6 +582,7 @@ mod tests {
 
     #[test]
     fn test_reactive_action_state_changes() {
+        let _owner = crate::test_owner();
         let action: ReactiveAction<String, i32> = ReactiveAction::new();
 
         // Use the public dispatch() API
@@ -599,6 +604,7 @@ mod tests {
 
     #[test]
     fn test_action_handle_complete() {
+        let _owner = crate::test_owner();
         let action: ReactiveAction<String, i32> = ReactiveAction::new();
 
         let handle = action.dispatch("query".to_string());
@@ -611,6 +617,7 @@ mod tests {
 
     #[test]
     fn test_action_handle_cancel() {
+        let _owner = crate::test_owner();
         let action: ReactiveAction<String, i32> = ReactiveAction::new();
 
         let handle = action.dispatch("query".to_string());

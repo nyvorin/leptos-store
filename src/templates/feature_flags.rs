@@ -235,6 +235,8 @@ impl FeatureFlagState {
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// use leptos_store::templates::feature_flags::{FeatureFlagStore, FeatureFlag};
 ///
 /// let store = FeatureFlagStore::new();
@@ -610,6 +612,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_creation() {
+        let _owner = crate::test_owner();
         let flag = FeatureFlag::new("test", true);
         assert_eq!(flag.key, "test");
         assert!(flag.enabled);
@@ -618,6 +621,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_with_variant() {
+        let _owner = crate::test_owner();
         let flag = FeatureFlag::with_variant("ab_test", true, "variant_a");
         assert_eq!(flag.key, "ab_test");
         assert_eq!(flag.variant, Some("variant_a".to_string()));
@@ -625,6 +629,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_with_metadata() {
+        let _owner = crate::test_owner();
         let flag = FeatureFlag::new("test", true)
             .with_description("Test flag")
             .with_metadata("owner", "team-a");
@@ -635,6 +640,7 @@ mod tests {
 
     #[test]
     fn test_user_context() {
+        let _owner = crate::test_owner();
         let ctx = UserContext::authenticated("user123")
             .with_email("test@example.com")
             .with_environment("production")
@@ -648,6 +654,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_store_creation() {
+        let _owner = crate::test_owner();
         let store = FeatureFlagStore::new();
         assert!(!store.is_loaded());
         assert!(!store.is_loading());
@@ -655,6 +662,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_store_set_flags() {
+        let _owner = crate::test_owner();
         let store = FeatureFlagStore::new();
         store.set_flags(vec![
             FeatureFlag::new("flag1", true),
@@ -669,6 +677,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_store_overrides() {
+        let _owner = crate::test_owner();
         let store = FeatureFlagStore::new();
         store.set_flags(vec![FeatureFlag::new("feature", false)]);
 
@@ -691,6 +700,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_store_variants() {
+        let _owner = crate::test_owner();
         let store = FeatureFlagStore::new();
         store.set_flags(vec![FeatureFlag::with_variant("hero", true, "modern")]);
 
@@ -700,6 +710,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_store_toggle() {
+        let _owner = crate::test_owner();
         let store = FeatureFlagStore::new();
         store.set_flags(vec![FeatureFlag::new("test", false)]);
 
@@ -714,6 +725,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_store_enable_disable() {
+        let _owner = crate::test_owner();
         let store = FeatureFlagStore::new();
         store.set_flags(vec![FeatureFlag::new("test", false)]);
 
@@ -726,6 +738,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_store_with_flags() {
+        let _owner = crate::test_owner();
         let store = FeatureFlagStore::with_flags(vec![
             FeatureFlag::new("a", true),
             FeatureFlag::new("b", false),
@@ -737,6 +750,7 @@ mod tests {
 
     #[test]
     fn test_feature_flag_store_remove_flag() {
+        let _owner = crate::test_owner();
         let store = FeatureFlagStore::with_flags(vec![
             FeatureFlag::new("a", true),
             FeatureFlag::new("b", true),
@@ -751,6 +765,7 @@ mod tests {
 
     #[test]
     fn test_flag_error_display() {
+        let _owner = crate::test_owner();
         assert!(
             FlagError::NotFound("test".to_string())
                 .to_string()

@@ -215,3 +215,14 @@ pub mod templates;
 pub mod prelude;
 
 pub use prelude::*;
+
+/// Gives a test its own reactive owner.
+///
+/// When the workspace is built with server integrations, `reactive_graph`
+/// uses sandboxed arenas and signals panic unless an owner is active.
+#[cfg(test)]
+pub(crate) fn test_owner() -> leptos::prelude::Owner {
+    let owner = leptos::prelude::Owner::new();
+    owner.set();
+    owner
+}

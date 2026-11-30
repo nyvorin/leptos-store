@@ -23,13 +23,13 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
 # Server dependencies
-actix-files = { version = "0.6", optional = true }
+actix-files = { version = "0.7", optional = true }
 actix-web = { version = "4", optional = true }
 tokio = { version = "1", features = ["rt-multi-thread"], optional = true }
 
 # Client dependencies
-# Pin to 0.2.100 to match cargo-leptos's bundled wasm-bindgen-cli
-wasm-bindgen = { version = "=0.2.108", optional = true }
+# Pinned so the wasm-bindgen-cli version used by cargo-leptos matches exactly
+wasm-bindgen = { version = "=0.2.130", optional = true }
 console_error_panic_hook = { version = "0.1", optional = true }
 
 [features]

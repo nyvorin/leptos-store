@@ -611,6 +611,7 @@ mod tests {
 
     #[test]
     fn test_audit_trail_record_and_query() {
+        let _owner = crate::test_owner();
         let trail: AuditTrail<TestState> = AuditTrail::new();
         let before = TestState::new(0, "Alice", true);
         let after = TestState::new(1, "Alice", true);
@@ -634,6 +635,7 @@ mod tests {
 
     #[test]
     fn test_audit_trail_with_diffs() {
+        let _owner = crate::test_owner();
         let trail: AuditTrail<TestState> = AuditTrail::new();
         let before = TestState::new(0, "Alice", true);
         let after = TestState::new(1, "Bob", true);
@@ -664,6 +666,7 @@ mod tests {
 
     #[test]
     fn test_audit_trail_max_entries() {
+        let _owner = crate::test_owner();
         let trail: AuditTrail<TestState> = AuditTrail::new().with_max_entries(3);
         let state = TestState::new(0, "test", true);
 
@@ -683,6 +686,7 @@ mod tests {
 
     #[test]
     fn test_audit_trail_query_by_mutation() {
+        let _owner = crate::test_owner();
         let trail: AuditTrail<TestState> = AuditTrail::new();
         let state = TestState::new(0, "test", true);
 
@@ -704,6 +708,7 @@ mod tests {
 
     #[test]
     fn test_audit_trail_user_context() {
+        let _owner = crate::test_owner();
         let trail: AuditTrail<TestState> = AuditTrail::new().with_user_context(|| {
             AuditUserContext::new()
                 .with_user_id("user-42")
@@ -731,6 +736,7 @@ mod tests {
 
     #[test]
     fn test_state_at_returns_snapshot() {
+        let _owner = crate::test_owner();
         let trail: AuditTrail<TestState> = AuditTrail::new();
 
         let s0 = TestState::new(0, "start", true);
@@ -759,6 +765,7 @@ mod tests {
 
     #[test]
     fn test_field_change_display() {
+        let _owner = crate::test_owner();
         let modified = FieldChange {
             field_path: "user.name".into(),
             old_value: "Alice".into(),
@@ -791,6 +798,7 @@ mod tests {
 
     #[test]
     fn test_derive_state_diff_macro() {
+        let _owner = crate::test_owner();
         crate::derive_state_diff! {
             struct MacroTestState {
                 name: String,

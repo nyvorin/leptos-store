@@ -3,6 +3,9 @@
 
 //! Server entry point for the Leptos Store Examples Showcase
 
+// Deeply nested Leptos view types exceed rustc's default query depth at codegen.
+#![recursion_limit = "256"]
+
 #[cfg(feature = "ssr")]
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {

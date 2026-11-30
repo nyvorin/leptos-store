@@ -3,13 +3,23 @@
 # =============================================================================
 
 # ---------------------------------------------------------------------------
+# Stage 0: Build tools
+# cargo-leptos 0.3.12 needs a newer Rust than the project's pinned 1.92, so the
+# tools are compiled here and copied into the builder.
+# ---------------------------------------------------------------------------
+FROM rust:1.97-bookworm AS tools
+
+RUN cargo install --locked cargo-leptos --version 0.3.12 \
+    && cargo install --locked wasm-bindgen-cli --version 0.2.130
+
+# ---------------------------------------------------------------------------
 # Stage 1: Builder
 # ---------------------------------------------------------------------------
 FROM rust:1.92-bookworm AS builder
 
-RUN rustup target add wasm32-unknown-unknown \
-    && cargo install cargo-leptos --version 0.3.2 \
-    && cargo install wasm-bindgen-cli --version 0.2.108
+RUN rustup target add wasm32-unknown-unknown
+
+COPY --from=tools /usr/local/cargo/bin/cargo-leptos /usr/local/cargo/bin/wasm-bindgen /usr/local/cargo/bin/
 
 WORKDIR /app
 COPY . .
