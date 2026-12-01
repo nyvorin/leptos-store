@@ -11,6 +11,10 @@ on:
       - "Cargo.lock"
       - "Dockerfile"
       - ".github/workflows/deploy-showcase.yml"
+  # Also run on demand: the release workflow dispatches this after it pushes
+  # the version bump, because commits pushed by the release bot do not trigger
+  # push workflows.
+  workflow_dispatch:
 
 jobs:
   deploy:

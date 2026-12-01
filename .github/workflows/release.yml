@@ -133,6 +133,7 @@ jobs:
     if: needs.check-release.outputs.should_release == 'true'
     permissions:
       contents: write
+      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -202,6 +203,14 @@ jobs:
         run: |
           git push origin HEAD
           git push origin "v${{ steps.bump.outputs.version }}"
+
+      # The showcase shows the crate version, and the bump commit above does
+      # not trigger push workflows, so redeploy explicitly.
+      - name: Redeploy showcase with the new version
+        if: ${{ !github.event.inputs.dry_run }}
+        run: gh workflow run deploy-showcase.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Publish to crates.io
         if: ${{ !github.event.inputs.dry_run }}
