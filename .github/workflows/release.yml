@@ -165,6 +165,9 @@ jobs:
             sed -i "s|html_root_url = \"https://docs.rs/leptos-store/[^\"]*\"|html_root_url = \"https://docs.rs/leptos-store/$NEW_VERSION\"|" src/lib.rs
           fi
           
+          # Keep version references in docs in sync
+          ./scripts/sync-doc-versions.sh
+          
           # Update Cargo.lock
           cargo check --quiet 2>/dev/null || true
           
@@ -185,7 +188,7 @@ jobs:
       - name: Commit version bump
         if: ${{ !github.event.inputs.dry_run }}
         run: |
-          git add Cargo.toml Cargo.lock src/lib.rs 2>/dev/null || git add Cargo.toml Cargo.lock
+          git add Cargo.toml Cargo.lock src/lib.rs README.md SKILL.md AUTHORING.md 2>/dev/null || git add Cargo.toml Cargo.lock
           git commit -m "chore: release v${{ steps.bump.outputs.version }}"
 
       - name: Create tag

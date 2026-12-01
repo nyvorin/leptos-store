@@ -154,7 +154,7 @@ echo "   ✅ Updated Cargo.toml to $NEW_VERSION"
 # Step 4: Commit version change
 echo ""
 echo "💾 Step 3: Committing version change"
-git add Cargo.toml Cargo.lock src/lib.rs 2>/dev/null || git add Cargo.toml Cargo.lock
+git add Cargo.toml Cargo.lock src/lib.rs README.md SKILL.md AUTHORING.md 2>/dev/null || git add Cargo.toml Cargo.lock
 git commit -m "chore: release v$NEW_VERSION" --quiet
 echo "   ✅ Created commit"
 

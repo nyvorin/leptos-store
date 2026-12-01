@@ -76,4 +76,7 @@ if grep -q "html_root_url" src/lib.rs; then
     fi
 fi
 
+# Keep version references in docs in sync
+"$SCRIPT_DIR/sync-doc-versions.sh" >/dev/null
+
 echo "$NEW_VERSION"
