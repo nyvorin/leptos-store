@@ -103,7 +103,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! leptos-store = { version = "0.7", default-features = false }
+//! leptos-store = { version = "0.11", default-features = false }
 //!
 //! [features]
 //! ssr = ["leptos-store/ssr"]
@@ -215,3 +215,52 @@ pub mod templates;
 pub mod prelude;
 
 pub use prelude::*;
+
+/// The version of the `leptos-store` crate, taken from `Cargo.toml`.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// Gives a test its own reactive owner.
+///
+/// When the workspace is built with server integrations, `reactive_graph`
+/// uses sandboxed arenas and signals panic unless an owner is active.
+#[cfg(test)]
+pub(crate) fn test_owner() -> leptos::prelude::Owner {
+    let owner = leptos::prelude::Owner::new();
+    owner.set();
+    owner
+}
+
+#[cfg(test)]
+mod version_tests {
+    /// Docs reference the crate as `MAJOR.MINOR`; they must match `Cargo.toml`.
+    /// Fix a failure by running `scripts/sync-doc-versions.sh`.
+    #[test]
+    fn docs_reference_current_version() {
+        let mut parts = super::VERSION.split('.');
+        let short = format!("{}.{}", parts.next().unwrap(), parts.next().unwrap());
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+
+        for file in ["README.md", "SKILL.md", "AUTHORING.md", "src/lib.rs"] {
+            // Not every file ships in the published crate.
+            let Ok(text) = std::fs::read_to_string(root.join(file)) else {
+                continue;
+            };
+            for (number, line) in text.lines().enumerate() {
+                let rest = if let Some((_, rest)) = line.split_once("leptos-store = \"") {
+                    rest
+                } else if let Some((_, rest)) = line.split_once("leptos-store = { version = \"") {
+                    rest
+                } else {
+                    continue;
+                };
+                let found = rest.split('"').next().unwrap_or_default();
+                assert_eq!(
+                    found,
+                    short,
+                    "{file}:{} references leptos-store {found}, expected {short}",
+                    number + 1
+                );
+            }
+        }
+    }
+}

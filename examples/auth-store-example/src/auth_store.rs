@@ -475,8 +475,17 @@ impl leptos_store::hydration::HydratableStore for AuthStore {
 mod tests {
     use super::*;
 
+    /// Gives each test its own reactive owner. Server builds (`ssr`) use
+    /// sandboxed arenas, so signals panic unless an owner is active.
+    fn test_owner() -> leptos::prelude::Owner {
+        let owner = leptos::prelude::Owner::new();
+        owner.set();
+        owner
+    }
+
     #[test]
     fn test_auth_store_creation() {
+        let _owner = test_owner();
         let store = AuthStore::new();
         assert!(!store.is_authenticated());
         assert!(!store.is_loading());
@@ -485,6 +494,7 @@ mod tests {
 
     #[test]
     fn test_auth_store_getters() {
+        let _owner = test_owner();
         let store = AuthStore::new();
 
         // Default state
@@ -496,6 +506,7 @@ mod tests {
 
     #[test]
     fn test_auth_store_set_user() {
+        let _owner = test_owner();
         let store = AuthStore::new();
 
         let user = User {
@@ -514,6 +525,7 @@ mod tests {
 
     #[test]
     fn test_auth_store_set_authenticated() {
+        let _owner = test_owner();
         let store = AuthStore::new();
 
         let user = User {
@@ -538,6 +550,7 @@ mod tests {
 
     #[test]
     fn test_auth_store_clear_auth() {
+        let _owner = test_owner();
         let store = AuthStore::new();
 
         // Set up authenticated state
@@ -565,6 +578,7 @@ mod tests {
 
     #[test]
     fn test_auth_store_login_validation() {
+        let _owner = test_owner();
         let store = AuthStore::new();
 
         // Empty email
@@ -592,6 +606,7 @@ mod tests {
 
     #[test]
     fn test_auth_store_login_success() {
+        let _owner = test_owner();
         let store = AuthStore::new();
 
         store.login(LoginCredentials {
@@ -607,6 +622,7 @@ mod tests {
 
     #[test]
     fn test_auth_store_logout() {
+        let _owner = test_owner();
         let store = AuthStore::new();
 
         // Login first
@@ -626,6 +642,7 @@ mod tests {
 
     #[test]
     fn test_user_initials() {
+        let _owner = test_owner();
         let store = AuthStore::new();
 
         // Single word name
@@ -658,6 +675,7 @@ mod tests {
 
     #[test]
     fn test_auth_error_display() {
+        let _owner = test_owner();
         assert_eq!(
             AuthError::InvalidCredentials.to_string(),
             "Invalid credentials"
@@ -677,6 +695,7 @@ mod tests {
 
     #[test]
     fn test_user_serialization_roundtrip() {
+        let _owner = test_owner();
         let user = User {
             id: "user_123".to_string(),
             email: "test@example.com".to_string(),
@@ -696,6 +715,7 @@ mod tests {
 
     #[test]
     fn test_auth_token_serialization_roundtrip() {
+        let _owner = test_owner();
         let token = AuthToken {
             access_token: "abc123".to_string(),
             refresh_token: Some("refresh_xyz".to_string()),
@@ -709,6 +729,7 @@ mod tests {
 
     #[test]
     fn test_auth_state_serialization_roundtrip() {
+        let _owner = test_owner();
         let state = AuthState {
             user: Some(User {
                 id: "1".to_string(),
@@ -751,6 +772,7 @@ mod tests {
 
     #[test]
     fn test_auth_state_default_values_on_deser() {
+        let _owner = test_owner();
         // Minimal JSON with only required fields
         let json = r#"{"user":null,"token":null,"remember_me":false}"#;
 
@@ -765,6 +787,7 @@ mod tests {
 
     #[test]
     fn test_auth_error_serialization() {
+        let _owner = test_owner();
         let errors = vec![
             AuthError::InvalidCredentials,
             AuthError::UserNotFound,
@@ -784,6 +807,7 @@ mod tests {
 
     #[test]
     fn test_login_credentials_password_skipped() {
+        let _owner = test_owner();
         let creds = LoginCredentials {
             email: "user@test.com".to_string(),
             password: "super_secret_password".to_string(),
@@ -816,11 +840,13 @@ mod tests {
 
         #[test]
         fn test_auth_store_hydration_key() {
+            let _owner = super::test_owner();
             assert_eq!(AuthStore::store_key(), "auth_store");
         }
 
         #[test]
         fn test_auth_store_serialization() {
+            let _owner = super::test_owner();
             // Create store with authenticated user
             let store = AuthStore::new();
             store.set_authenticated(
@@ -855,6 +881,7 @@ mod tests {
 
         #[test]
         fn test_auth_store_deserialization() {
+            let _owner = super::test_owner();
             // Simulate JSON that would come from the server
             let server_json = r#"{
                 "user": {
@@ -890,6 +917,7 @@ mod tests {
 
         #[test]
         fn test_auth_store_full_roundtrip() {
+            let _owner = super::test_owner();
             // === SERVER SIDE ===
             // Create and populate a store on the "server"
             let server_store = AuthStore::new();
@@ -940,6 +968,7 @@ mod tests {
 
         #[test]
         fn test_auth_store_hydration_html_generation() {
+            let _owner = super::test_owner();
             let store = AuthStore::new();
             store.set_user(Some(User {
                 id: "html_test".to_string(),
@@ -964,6 +993,7 @@ mod tests {
 
         #[test]
         fn test_auth_store_unauthenticated_roundtrip() {
+            let _owner = super::test_owner();
             // Test that unauthenticated state roundtrips correctly
             let server_store = AuthStore::new();
             assert!(!server_store.is_authenticated());
@@ -978,6 +1008,7 @@ mod tests {
 
         #[test]
         fn test_hydration_preserves_avatar_url() {
+            let _owner = super::test_owner();
             let avatar = "https://cdn.example.com/avatars/user123.png?size=200&format=webp";
 
             let server_store = AuthStore::new();
@@ -997,6 +1028,7 @@ mod tests {
 
         #[test]
         fn test_hydration_with_special_characters() {
+            let _owner = super::test_owner();
             // Test that special characters in user data are handled correctly
             let server_store = AuthStore::new();
             server_store.set_user(Some(User {
@@ -1016,6 +1048,7 @@ mod tests {
 
         #[test]
         fn test_hydration_error_on_invalid_json() {
+            let _owner = super::test_owner();
             let result = AuthStore::from_hydrated_state("not valid json");
             assert!(result.is_err());
 
@@ -1029,6 +1062,7 @@ mod tests {
 
         #[test]
         fn test_hydration_error_on_wrong_structure() {
+            let _owner = super::test_owner();
             let result = AuthStore::from_hydrated_state(r#"{"completely":"wrong"}"#);
             assert!(result.is_err());
         }

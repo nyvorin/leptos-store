@@ -87,20 +87,31 @@ mod tests {
     use leptos::prelude::Get;
     use leptos_store::store::Store;
 
+    /// Gives each test its own reactive owner. Server builds (`ssr`) use
+    /// sandboxed arenas, so signals panic unless an owner is active.
+    fn test_owner() -> leptos::prelude::Owner {
+        let owner = leptos::prelude::Owner::new();
+        owner.set();
+        owner
+    }
+
     #[test]
     fn test_counter_state_default() {
+        let _owner = test_owner();
         let state = CounterState::default();
         assert_eq!(state.count, 0);
     }
 
     #[test]
     fn test_counter_store_creation() {
+        let _owner = test_owner();
         let store = CounterStore::new();
         assert_eq!(store.state().get().count, 0);
     }
 
     #[test]
     fn test_increment_action() {
+        let _owner = test_owner();
         let store = CounterStore::new();
         store.increment(); // Public action
         assert_eq!(store.state().get().count, 1);
@@ -108,6 +119,7 @@ mod tests {
 
     #[test]
     fn test_decrement_action() {
+        let _owner = test_owner();
         let store = CounterStore::new();
         store.decrement(); // Public action
         assert_eq!(store.state().get().count, -1);
@@ -115,6 +127,7 @@ mod tests {
 
     #[test]
     fn test_doubled_getter() {
+        let _owner = test_owner();
         let store = CounterStore::new();
         store.set(5); // Public action (delegates to private set_count mutator)
         assert_eq!(store.doubled(), 10);
@@ -122,6 +135,7 @@ mod tests {
 
     #[test]
     fn test_is_positive_negative_getters() {
+        let _owner = test_owner();
         let store = CounterStore::new();
 
         assert!(!store.is_positive());
@@ -138,6 +152,7 @@ mod tests {
 
     #[test]
     fn test_reset_action() {
+        let _owner = test_owner();
         let store = CounterStore::new();
         store.set(100); // Public action
         store.reset(); // Public action
@@ -146,6 +161,7 @@ mod tests {
 
     #[test]
     fn test_with_state() {
+        let _owner = test_owner();
         let state = CounterState { count: 42 };
         let store = CounterStore::with_state(state);
         assert_eq!(store.state().get().count, 42);

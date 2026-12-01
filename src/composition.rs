@@ -12,6 +12,8 @@
 //! # Example
 //!
 //! ```rust
+//! # let _owner = leptos::prelude::Owner::new();
+//! # _owner.set();
 //! # use leptos::prelude::{RwSignal, ReadSignal};
 //! # use leptos_store::store::Store;
 //! # use leptos_store::composition::{RootStore, CompositeStore};
@@ -144,6 +146,8 @@ pub trait CompositeStore: Send + Sync {
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// # use leptos::prelude::{RwSignal, ReadSignal};
 /// # use leptos_store::store::Store;
 /// # use leptos_store::composition::{RootStore, CompositeStore};
@@ -307,6 +311,8 @@ impl RootStoreBuilder {
     /// # Example
     ///
     /// ```rust
+    /// # let _owner = leptos::prelude::Owner::new();
+    /// # _owner.set();
     /// # use leptos::prelude::{RwSignal, ReadSignal};
     /// # use leptos_store::store::Store;
     /// # use leptos_store::composition::RootStore;
@@ -815,6 +821,7 @@ mod tests {
 
     #[test]
     fn test_root_store_builder() {
+        let _owner = crate::test_owner();
         let root = RootStore::builder()
             .with_store(AuthStore::new())
             .with_store(CartStore::new())
@@ -827,6 +834,7 @@ mod tests {
 
     #[test]
     fn test_root_store_get() {
+        let _owner = crate::test_owner();
         let root = RootStore::builder().with_store(AuthStore::new()).build();
 
         let auth = root.get::<AuthStore>();
@@ -838,6 +846,7 @@ mod tests {
 
     #[test]
     fn test_root_store_expect() {
+        let _owner = crate::test_owner();
         let root = RootStore::builder().with_store(AuthStore::new()).build();
 
         let _auth = root.expect::<AuthStore>();
@@ -847,12 +856,14 @@ mod tests {
     #[test]
     #[should_panic(expected = "not found")]
     fn test_root_store_expect_missing() {
+        let _owner = crate::test_owner();
         let root = RootStore::new();
         let _auth = root.expect::<AuthStore>();
     }
 
     #[test]
     fn test_store_dependency() {
+        let _owner = crate::test_owner();
         let mut dep: StoreDependency<AuthStore> = StoreDependency::new();
         assert!(!dep.is_resolved());
 
@@ -863,18 +874,21 @@ mod tests {
 
     #[test]
     fn test_store_dependency_resolved() {
+        let _owner = crate::test_owner();
         let dep = StoreDependency::resolved(AuthStore::new());
         assert!(dep.is_resolved());
     }
 
     #[test]
     fn test_derived_view() {
+        let _owner = crate::test_owner();
         let view = DerivedView::new(|| 42);
         assert_eq!(view.get(), 42);
     }
 
     #[test]
     fn test_store_group() {
+        let _owner = crate::test_owner();
         let mut group = StoreGroup::new("domain");
         assert!(group.is_empty());
 
@@ -888,6 +902,7 @@ mod tests {
 
     #[test]
     fn test_composite_store_trait() {
+        let _owner = crate::test_owner();
         let root = RootStore::builder()
             .with_store(AuthStore::new())
             .with_store(CartStore::new())
@@ -902,6 +917,7 @@ mod tests {
 
     #[test]
     fn test_root_store_store_names() {
+        let _owner = crate::test_owner();
         let root = RootStore::builder().with_store(AuthStore::new()).build();
 
         let names = root.store_names();
@@ -911,6 +927,7 @@ mod tests {
 
     #[test]
     fn test_multi_store_selector() {
+        let _owner = crate::test_owner();
         let auth = AuthStore::new();
         let cart = CartStore::new();
 
@@ -925,6 +942,7 @@ mod tests {
 
     #[test]
     fn test_with_store_after() {
+        let _owner = crate::test_owner();
         let root = RootStore::builder()
             .with_store(AuthStore::new())
             .with_store_after::<_, AuthStore>(CartStore::new())
@@ -937,6 +955,7 @@ mod tests {
 
     #[test]
     fn test_initialization_order() {
+        let _owner = crate::test_owner();
         let builder = RootStore::builder()
             .with_store(AuthStore::new())
             .with_store_after::<_, AuthStore>(CartStore::new());
@@ -958,6 +977,7 @@ mod tests {
 
     #[test]
     fn test_initialization_order_empty_without_after() {
+        let _owner = crate::test_owner();
         let builder = RootStore::builder()
             .with_store(AuthStore::new())
             .with_store(CartStore::new());

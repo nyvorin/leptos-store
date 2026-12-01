@@ -572,6 +572,7 @@ mod tests {
 
     #[test]
     fn test_store_provider_creation() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(42);
         let provider = StoreProvider::new(store);
 
@@ -581,6 +582,7 @@ mod tests {
 
     #[test]
     fn test_store_provider_as_ref() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(100);
         let provider = StoreProvider::new(store);
 
@@ -589,6 +591,7 @@ mod tests {
 
     #[test]
     fn test_scoped_store_provider() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(50);
         let scoped: ScopedStoreProvider<TestStore, 1> = ScopedStoreProvider::new(store);
 
@@ -598,6 +601,7 @@ mod tests {
 
     #[test]
     fn test_store_error_context_not_available() {
+        let _owner = crate::test_owner();
         let err = StoreError::ContextNotAvailable("TestStore not found".to_string());
         assert!(err.to_string().contains("not available"));
     }

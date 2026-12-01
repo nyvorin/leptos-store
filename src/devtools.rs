@@ -42,8 +42,8 @@ static DEVTOOLS: std::sync::OnceLock<Arc<RwLock<DevtoolsState>>> = std::sync::On
 #[cfg(target_arch = "wasm32")]
 type StateGetter = std::rc::Rc<dyn Fn() -> String>;
 
-/// Thread-local storage for state getters (WASM only).
-/// Kept separate from DEVTOOLS because Rc is not Sync.
+// Thread-local storage for state getters (WASM only).
+// Kept separate from DEVTOOLS because Rc is not Sync.
 #[cfg(target_arch = "wasm32")]
 thread_local! {
     static STATE_GETTERS: std::cell::RefCell<HashMap<String, StateGetter>> = std::cell::RefCell::new(HashMap::new());
@@ -223,21 +223,21 @@ fn init_console_api() {
                     .ok();
 
                 // Add type info if available from devtools state
-                if let Some(devtools_state) = get_devtools_state() {
-                    if let Some(info) = devtools_state.stores.get(&key) {
-                        js_sys::Reflect::set(
-                            &obj,
-                            &JsValue::from_str("type"),
-                            &JsValue::from_str(info.type_name),
-                        )
-                        .ok();
-                        js_sys::Reflect::set(
-                            &obj,
-                            &JsValue::from_str("name"),
-                            &JsValue::from_str(&info.name),
-                        )
-                        .ok();
-                    }
+                if let Some(devtools_state) = get_devtools_state()
+                    && let Some(info) = devtools_state.stores.get(&key)
+                {
+                    js_sys::Reflect::set(
+                        &obj,
+                        &JsValue::from_str("type"),
+                        &JsValue::from_str(info.type_name),
+                    )
+                    .ok();
+                    js_sys::Reflect::set(
+                        &obj,
+                        &JsValue::from_str("name"),
+                        &JsValue::from_str(&info.name),
+                    )
+                    .ok();
                 }
 
                 // Get state - check if it's JSON or Debug formatted
@@ -1495,6 +1495,7 @@ mod tests {
 
     #[test]
     fn test_devtools_config_default() {
+        let _owner = crate::test_owner();
         let config = DevtoolsConfig::default();
         assert_eq!(config.max_events, 1000);
         assert!(config.expose_console_api);
@@ -1502,6 +1503,7 @@ mod tests {
 
     #[test]
     fn test_store_info() {
+        let _owner = crate::test_owner();
         let info = StoreInfo {
             name: "TestStore".to_string(),
             key: "test".to_string(),
@@ -1513,6 +1515,7 @@ mod tests {
 
     #[test]
     fn test_devtools_event() {
+        let _owner = crate::test_owner();
         let event = DevtoolsEvent {
             event_type: "MutationCompleted".to_string(),
             store_name: Some("auth".to_string()),
@@ -1524,6 +1527,7 @@ mod tests {
 
     #[test]
     fn test_time_travel_debugger() {
+        let _owner = crate::test_owner();
         let debugger = TimeTravelDebugger::new(10);
         assert!(debugger.is_empty());
 
@@ -1549,6 +1553,7 @@ mod tests {
 
     #[test]
     fn test_time_travel_max_snapshots() {
+        let _owner = crate::test_owner();
         let debugger = TimeTravelDebugger::new(3);
 
         for i in 0..5 {
@@ -1565,6 +1570,7 @@ mod tests {
 
     #[test]
     fn test_state_snapshot() {
+        let _owner = crate::test_owner();
         let snapshot = StateSnapshot {
             index: 0,
             store: "auth".to_string(),

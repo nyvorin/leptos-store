@@ -20,6 +20,8 @@
 //! # Example
 //!
 //! ```rust
+//! # let _owner = leptos::prelude::Owner::new();
+//! # _owner.set();
 //! # use leptos::prelude::{RwSignal, ReadSignal};
 //! # use leptos_store::prelude::{Store, create_selector, map_selector, combine_selectors};
 //! # #[derive(Clone, Debug, Default)]
@@ -62,6 +64,8 @@ use leptos::prelude::*;
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// # use leptos::prelude::{RwSignal, ReadSignal};
 /// # use leptos_store::prelude::{Store, create_selector};
 /// # #[derive(Clone, Debug, Default)]
@@ -107,6 +111,8 @@ where
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// # use leptos::prelude::{RwSignal, ReadSignal};
 /// # use leptos_store::prelude::{Store, create_selector, combine_selectors};
 /// # #[derive(Clone, Debug, Default)]
@@ -156,6 +162,8 @@ where
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// # use leptos::prelude::{RwSignal, ReadSignal};
 /// # use leptos_store::prelude::{Store, create_selector, map_selector};
 /// # #[derive(Clone, Debug, Default)]
@@ -203,6 +211,8 @@ where
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// # use leptos::prelude::{RwSignal, ReadSignal};
 /// # use leptos_store::prelude::{Store, create_selector, filter_selector};
 /// # #[derive(Clone, Debug, Default)]
@@ -268,6 +278,7 @@ mod tests {
 
     #[test]
     fn test_create_selector_extracts_count() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(42, "Alice");
         let count = create_selector(&store, |s| s.count);
         assert_eq!(count.get(), 42);
@@ -275,6 +286,7 @@ mod tests {
 
     #[test]
     fn test_create_selector_extracts_name() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(0, "Bob");
         let name = create_selector(&store, |s| s.name.clone());
         assert_eq!(name.get(), "Bob");
@@ -282,6 +294,7 @@ mod tests {
 
     #[test]
     fn test_combine_selectors_merges_two() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(10, "Charlie");
         let count = create_selector(&store, |s| s.count);
         let name = create_selector(&store, |s| s.name.clone());
@@ -292,6 +305,7 @@ mod tests {
 
     #[test]
     fn test_combine_selectors_from_different_stores() {
+        let _owner = crate::test_owner();
         let store_a = TestStore::new(5, "A");
         let store_b = TestStore::new(7, "B");
 
@@ -304,6 +318,7 @@ mod tests {
 
     #[test]
     fn test_map_selector_transforms_value() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(5, "test");
         let count = create_selector(&store, |s| s.count);
         let doubled = map_selector(count, |c| c * 2);
@@ -312,6 +327,7 @@ mod tests {
 
     #[test]
     fn test_map_selector_type_change() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(42, "test");
         let count = create_selector(&store, |s| s.count);
         let as_string = map_selector(count, |c| format!("count={c}"));
@@ -320,6 +336,7 @@ mod tests {
 
     #[test]
     fn test_filter_selector_passes_when_true() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(5, "test");
         let count = create_selector(&store, |s| s.count);
         let positive = filter_selector(count, |c| *c > 0);
@@ -328,6 +345,7 @@ mod tests {
 
     #[test]
     fn test_filter_selector_returns_none_when_false() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(-3, "test");
         let count = create_selector(&store, |s| s.count);
         let positive = filter_selector(count, |c| *c > 0);
@@ -336,6 +354,7 @@ mod tests {
 
     #[test]
     fn test_selector_chain() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(8, "test");
         let count = create_selector(&store, |s| s.count);
         let doubled = map_selector(count, |c| c * 2);
@@ -345,6 +364,7 @@ mod tests {
 
     #[test]
     fn test_filter_selector_boundary() {
+        let _owner = crate::test_owner();
         let store = TestStore::new(0, "test");
         let count = create_selector(&store, |s| s.count);
         let non_zero = filter_selector(count, |c| *c != 0);
@@ -353,6 +373,7 @@ mod tests {
 
     #[test]
     fn test_selector_macro() {
+        let _owner = crate::test_owner();
         use crate::selector;
 
         let store = TestStore::new(7, "Eve");

@@ -1062,6 +1062,8 @@ impl Default for LoggingConfig {
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// # use leptos::prelude::{RwSignal, ReadSignal};
 /// # use leptos_store::store::Store;
 /// use leptos_store::middleware::{MiddlewareStore, LoggingMiddleware};
@@ -1640,6 +1642,7 @@ mod tests {
 
     #[test]
     fn test_middleware_result_methods() {
+        let _owner = crate::test_owner();
         assert!(MiddlewareResult::Continue.should_continue());
         assert!(MiddlewareResult::Transform.should_continue());
         assert!(!MiddlewareResult::Skip.should_continue());
@@ -1657,6 +1660,7 @@ mod tests {
 
     #[test]
     fn test_mutation_result() {
+        let _owner = crate::test_owner();
         let success = MutationResult::success(Duration::from_millis(10));
         assert!(success.success);
         assert!(success.error.is_none());
@@ -1668,6 +1672,7 @@ mod tests {
 
     #[test]
     fn test_action_result() {
+        let _owner = crate::test_owner();
         let success = ActionResult::success(Duration::from_millis(10));
         assert!(success.success);
         assert!(success.error.is_none());
@@ -1684,6 +1689,7 @@ mod tests {
 
     #[test]
     fn test_context_metadata() {
+        let _owner = crate::test_owner();
         let meta = ContextMetadata::new()
             .with_tag("test")
             .with_correlation_id("abc-123")
@@ -1696,6 +1702,7 @@ mod tests {
 
     #[test]
     fn test_middleware_chain_add_and_len() {
+        let _owner = crate::test_owner();
         let mut chain: MiddlewareChain<TestStore> = MiddlewareChain::new();
         assert!(chain.is_empty());
         assert_eq!(chain.len(), 0);
@@ -1707,6 +1714,7 @@ mod tests {
 
     #[test]
     fn test_middleware_chain_execution() {
+        let _owner = crate::test_owner();
         let store = TestStore::new();
         let counting = Arc::new(CountingMiddleware::new());
 
@@ -1725,6 +1733,7 @@ mod tests {
 
     #[test]
     fn test_middleware_chain_abort() {
+        let _owner = crate::test_owner();
         let store = TestStore::new();
 
         let mut chain: MiddlewareChain<TestStore> = MiddlewareChain::new();
@@ -1738,6 +1747,7 @@ mod tests {
 
     #[test]
     fn test_event_bus() {
+        let _owner = crate::test_owner();
         struct TestSubscriber {
             count: AtomicU32,
         }
@@ -1772,6 +1782,7 @@ mod tests {
 
     #[test]
     fn test_event_subscriber_filter() {
+        let _owner = crate::test_owner();
         struct FilteredSubscriber {
             mutation_count: AtomicU32,
         }
@@ -1813,6 +1824,7 @@ mod tests {
 
     #[test]
     fn test_middleware_store() {
+        let _owner = crate::test_owner();
         let store = TestStore::new();
         let mw_store = MiddlewareStore::new(store);
 
@@ -1824,6 +1836,7 @@ mod tests {
 
     #[test]
     fn test_middleware_error_display() {
+        let _owner = crate::test_owner();
         assert_eq!(
             MiddlewareError::Rejected("test".to_string()).to_string(),
             "Middleware rejected: test"

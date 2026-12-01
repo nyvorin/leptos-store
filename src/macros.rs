@@ -866,6 +866,8 @@ macro_rules! impl_store {
 /// # Example - Full Store Definition
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// use leptos_store::store;
 ///
 /// store! {
@@ -968,6 +970,8 @@ macro_rules! impl_store {
 /// # Example
 ///
 /// ```rust
+/// # let _owner = leptos::prelude::Owner::new();
+/// # _owner.set();
 /// use leptos_store::store;
 ///
 /// store! {
@@ -1471,6 +1475,7 @@ mod tests {
 
     #[test]
     fn test_define_state_basic() {
+        let _owner = crate::test_owner();
         define_state! {
             #[derive(Clone, Debug, PartialEq)]
             struct TestState {
@@ -1486,6 +1491,7 @@ mod tests {
 
     #[test]
     fn test_define_state_complex_types() {
+        let _owner = crate::test_owner();
         define_state! {
             #[derive(Clone, Debug)]
             struct ComplexState {
@@ -1503,6 +1509,7 @@ mod tests {
 
     #[test]
     fn test_define_action_basic() {
+        let _owner = crate::test_owner();
         define_action! {
             #[derive(Debug, Clone, PartialEq)]
             TestAction {
@@ -1518,6 +1525,7 @@ mod tests {
 
     #[test]
     fn test_define_action_single_field() {
+        let _owner = crate::test_owner();
         define_action! {
             #[derive(Debug)]
             SimpleAction {
@@ -1531,6 +1539,7 @@ mod tests {
 
     #[test]
     fn test_define_async_action() {
+        let _owner = crate::test_owner();
         use std::fmt;
 
         #[derive(Debug)]
@@ -1569,6 +1578,7 @@ mod tests {
 
     #[test]
     fn test_define_async_action_simple() {
+        let _owner = crate::test_owner();
         define_async_action! {
             #[derive(Debug)]
             ComputeAction {
@@ -1582,6 +1592,7 @@ mod tests {
 
     #[test]
     fn test_store_macro_state_generation() {
+        let _owner = crate::test_owner();
         store! {
             pub TestStore {
                 state TestStoreState {
@@ -1601,6 +1612,7 @@ mod tests {
 
     #[test]
     fn test_store_macro_with_state() {
+        let _owner = crate::test_owner();
         store! {
             pub CustomStore {
                 state CustomState {
@@ -1617,6 +1629,7 @@ mod tests {
     #[test]
     #[allow(unused)]
     fn test_namespace_macro() {
+        let _owner = crate::test_owner();
         let rt = tokio::runtime::Builder::new_current_thread()
             .enable_all()
             .build()

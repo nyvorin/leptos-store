@@ -576,6 +576,7 @@ mod tests {
 
     #[test]
     fn test_server_action_error_display() {
+        let _owner = crate::test_owner();
         assert!(
             ServerActionError::ServerFn("test".to_string())
                 .to_string()
@@ -595,6 +596,7 @@ mod tests {
 
     #[test]
     fn test_action_history() {
+        let _owner = crate::test_owner();
         let history = ActionHistory::new(10);
         assert!(history.is_empty());
 
@@ -618,6 +620,7 @@ mod tests {
 
     #[test]
     fn test_action_history_max_entries() {
+        let _owner = crate::test_owner();
         let history = ActionHistory::new(3);
 
         for i in 0..5 {
@@ -643,6 +646,7 @@ mod tests {
 
     #[test]
     fn test_optimistic_config_default() {
+        let _owner = crate::test_owner();
         let config: OptimisticConfig<i32> = OptimisticConfig::default();
         assert!(config.rollback_on_error);
         assert_eq!(config.delay_ms, 0);

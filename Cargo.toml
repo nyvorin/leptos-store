@@ -50,7 +50,7 @@ web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlS
 wasm-bindgen = { version = "0.2", optional = true }
 js-sys = { version = "0.3", optional = true }
 tracing = { version = "0.1", optional = true }
-base64 = { version = "0.22", optional = true }
+base64 = { version = "0.23", optional = true }
 paste = "1.0"
 
 [dev-dependencies]

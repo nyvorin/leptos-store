@@ -560,7 +560,7 @@ pub struct FetchTokensResponse {
 pub async fn fetch_tokens() -> Result<FetchTokensResponse, leptos::prelude::ServerFnError> {
     let tokens = fetch_tokens_server()
         .await
-        .map_err(|e| leptos::prelude::ServerFnError::new(e))?;
+        .map_err(leptos::prelude::ServerFnError::new)?;
 
     Ok(FetchTokensResponse {
         tokens,
@@ -605,8 +605,17 @@ fn current_timestamp() -> String {
 mod tests {
     use super::*;
 
+    /// Gives each test its own reactive owner. Server builds (`ssr`) use
+    /// sandboxed arenas, so signals panic unless an owner is active.
+    fn test_owner() -> leptos::prelude::Owner {
+        let owner = leptos::prelude::Owner::new();
+        owner.set();
+        owner
+    }
+
     #[test]
     fn test_token_formatting() {
+        let _owner = test_owner();
         let token = Token {
             id: "abc123def456ghi789jkl012mno345pqr678stu901".to_string(),
             name: "Test Token".to_string(),
@@ -625,6 +634,7 @@ mod tests {
 
     #[test]
     fn test_token_store_creation() {
+        let _owner = test_owner();
         let store = TokenStore::new();
         assert_eq!(store.token_count(), 0);
         assert!(!store.is_loading());
@@ -633,6 +643,7 @@ mod tests {
 
     #[test]
     fn test_token_store_with_tokens() {
+        let _owner = test_owner();
         let tokens = vec![
             Token {
                 id: "token1".to_string(),
@@ -656,6 +667,7 @@ mod tests {
 
     #[test]
     fn test_set_tokens_action() {
+        let _owner = test_owner();
         // Test that the public set_tokens action works correctly
         let store = TokenStore::new();
         assert_eq!(store.token_count(), 0);
@@ -683,6 +695,7 @@ mod tests {
 
     #[test]
     fn test_token_serialization_roundtrip() {
+        let _owner = test_owner();
         let token = Token {
             id: "test_id".to_string(),
             name: "Test Token".to_string(),
@@ -712,6 +725,7 @@ mod tests {
 
     #[test]
     fn test_state_serialization_roundtrip() {
+        let _owner = test_owner();
         let state = TokenState {
             tokens: vec![Token {
                 id: "test".to_string(),
@@ -746,11 +760,13 @@ mod tests {
 
         #[test]
         fn test_store_hydration_key() {
+            let _owner = super::test_owner();
             assert_eq!(TokenStore::store_key(), "token_store");
         }
 
         #[test]
         fn test_store_hydration_roundtrip() {
+            let _owner = super::test_owner();
             let store = TokenStore::with_tokens(vec![Token {
                 id: "hydrate_test".to_string(),
                 name: "Hydration Test".to_string(),

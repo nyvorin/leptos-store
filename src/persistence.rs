@@ -1182,6 +1182,7 @@ mod tests {
 
     #[test]
     fn test_persist_error_display() {
+        let _owner = crate::test_owner();
         assert!(
             PersistError::Serialization("test".to_string())
                 .to_string()
@@ -1200,6 +1201,7 @@ mod tests {
 
     #[test]
     fn test_storage_type_display() {
+        let _owner = crate::test_owner();
         assert_eq!(StorageType::Memory.to_string(), "Memory");
         assert_eq!(StorageType::LocalStorage.to_string(), "LocalStorage");
         assert_eq!(StorageType::IndexedDb.to_string(), "IndexedDB");
@@ -1207,6 +1209,7 @@ mod tests {
 
     #[test]
     fn test_memory_adapter() {
+        let _owner = crate::test_owner();
         let adapter = MemoryAdapter::new();
         assert!(adapter.is_empty());
         assert_eq!(adapter.storage_type(), StorageType::Memory);
@@ -1214,6 +1217,7 @@ mod tests {
 
     #[tokio::test]
     async fn test_memory_adapter_operations() {
+        let _owner = crate::test_owner();
         let adapter = MemoryAdapter::new();
 
         // Save
@@ -1245,6 +1249,7 @@ mod tests {
 
     #[test]
     fn test_persist_config() {
+        let _owner = crate::test_owner();
         let config = PersistConfig::new("my_store");
         assert_eq!(config.key, "my_store");
         assert_eq!(config.full_key(), "leptos_store_my_store");
@@ -1252,6 +1257,7 @@ mod tests {
 
     #[test]
     fn test_storage_capacity() {
+        let _owner = crate::test_owner();
         let unknown = StorageCapacity::unknown();
         assert!(unknown.total.is_none());
 
@@ -1263,6 +1269,7 @@ mod tests {
 
     #[test]
     fn test_persistent_store_config() {
+        let _owner = crate::test_owner();
         let store = TestStore {
             state: RwSignal::new(TestState::default()),
         };
