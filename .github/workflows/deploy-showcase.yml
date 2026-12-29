@@ -34,6 +34,31 @@ jobs:
         working-directory: worker
         run: npm install
 
+      # Wrangler runs a plain `docker build` of ../Dockerfile and then pushes
+      # the image from the Docker image store. Make that build go through a
+      # buildx builder that can use the GitHub Actions cache, and that still
+      # loads the result into the image store (default-load).
+      - name: Setup Docker Buildx
+        id: buildx
+        uses: docker/setup-buildx-action@v3
+        with:
+          driver-opts: default-load=true
+
+      # cargo-leptos is compiled from source (about 9 minutes). Its stage does
+      # not depend on the build context, so restore it from the cache here;
+      # wrangler's build below then finds it already built in this builder.
+      # Only this stage is cached: the app layers change on every commit.
+      - name: Restore the cargo-leptos build stage
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: cargo-leptos
+          platforms: linux/amd64
+          provenance: false
+          outputs: type=cacheonly
+          cache-from: type=gha,scope=showcase-cargo-leptos
+          cache-to: type=gha,scope=showcase-cargo-leptos,mode=max
+
       - name: Deploy to Cloudflare Containers
         uses: cloudflare/wrangler-action@v3
         with:
@@ -41,3 +66,5 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
           command: deploy --env production
+        env:
+          BUILDX_BUILDER: ${{ steps.buildx.outputs.name }}
