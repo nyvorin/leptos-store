@@ -40,7 +40,7 @@ templates = ["hydrate"]
 full = ["middleware", "devtools", "persist-web", "persist-idb", "server-actions", "templates"]
 
 [dependencies]
-leptos = { version = "0.8", default-features = false }
+leptos = { version = "0.9.0-rc2", default-features = false }
 thiserror = "2.0"
 futures = "0.3"
 pin-project-lite = "0.2"

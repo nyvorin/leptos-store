@@ -13,12 +13,12 @@ name = "csr-example"
 path = "src/main.rs"
 
 [dependencies]
-leptos = { version = "0.8", default-features = false }
-leptos_meta = { version = "0.8", default-features = false }
+leptos = { version = "0.9.0-rc2", default-features = false }
+leptos_meta = { version = "0.9.0-rc2", default-features = false }
 leptos-store = { path = "../..", default-features = false }
 
 # Server dependencies
-leptos_actix = { version = "0.8", optional = true }
+leptos_actix = { version = "0.9.0-rc2", optional = true }
 actix-files = { version = "0.7", optional = true }
 actix-web = { version = "4", optional = true }
 tokio = { version = "1", features = ["rt-multi-thread"], optional = true }
